@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guide Élevage Muldos - Dofus 3.8</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --pink: #f472b6;
+      --amber: #fbbf24;
+      --emerald: #34d399;
+      --danger: #f87171;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    header h1 {
+      font-size: 1.9rem;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .intro-box {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .intro-box h2 {
+      font-size: 1.1rem;
+      margin-bottom: 0.6rem;
+      color: var(--accent);
+    }
+
+    .intro-box ul {
+      list-style: none;
+      display: grid;
+      gap: 0.45rem;
+      font-size: 0.95rem;
+    }
+
+    .intro-box li::before {
+      content: "• ";
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    .flow {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .arrow {
+      font-size: 1.5rem;
+      color: var(--muted);
+      user-select: none;
+    }
+
+    .step-card {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 1.4rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .step-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.8rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .step-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .badge {
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .badge-pink { background: rgba(244, 114, 182, 0.15); color: var(--pink); }
+    .badge-amber { background: rgba(251, 191, 36, 0.15); color: var(--amber); }
+    .badge-emerald { background: rgba(52, 211, 153, 0.15); color: var(--emerald); }
+
+    .step-card ul {
+      padding-left: 1.25rem;
+      margin-bottom: 1rem;
+      color: #e2e8f0;
+    }
+
+    .step-card li {
+      margin-bottom: 0.35rem;
+    }
+
+    .timer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 0.6rem 1rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .timer-display {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .timer-buttons {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: opacity 0.15s ease;
+    }
+
+    button:hover {
+      opacity: 0.85;
+    }
+
+    .btn-start { background: var(--accent); color: #0f172a; }
+    .btn-pause { background: var(--amber); color: #0f172a; }
+    .btn-reset { background: #475569; color: var(--text); }
+
+    .finish-card {
+      width: 100%;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.15), rgba(56, 189, 248, 0.15));
+      border: 1px solid var(--emerald);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .finish-card h3 {
+      color: var(--emerald);
+      font-size: 1.2rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .tips {
+      margin-top: 2rem;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 1.25rem;
+    }
+
+    .tips h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.6rem;
+      color: var(--amber);
+    }
+
+    .tips ul {
+      padding-left: 1.25rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .tips li {
+      margin-bottom: 0.4rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Élevage Muldos — Routine Fécondité (Dofus 3.8)</h1>
+      <p>Lot de 10 Muldos en enclos • Sans tri initial</p>
+    </header>
+
+    <section class="intro-box">
+      <h2>Prérequis & Règles des jauges</h2>
+      <ul>
+        <li><strong>Carburant requis :</strong> <strong>140 000 pts</strong> dans les jauges, avec un minimum de <strong>100 001 pts</strong> pour rester au-dessus des <code>80 000</code>.</li>
+        <li><strong>Vitesse des jauges :</strong> <code>20 pts / 10 s</code> (soit <code>120 pts/min</code>).</li>
+        <li><strong>Repère temps :</strong> Chaque tranche supplémentaire de <code>1 000 pts</code> ajoute <strong>8 min 20 s</strong> d'autonomie.</li>
+      </ul>
+    </section>
+
+    <main class="flow">
+      <!-- ÉTAPE 1 -->
+      <article class="step-card">
+        <div class="step-header">
+          <span class="step-title">Étape 1 — Sérénité (+) + Amour</span>
+          <span class="badge badge-pink">Durée : 2h46</span>
+        </div>
+        <ul>
+          <li><strong>Jauges actives :</strong> <code>SÉRÉNITÉ (+)</code> + <code>AMOUR</code></li>
+          <li>Au bout des <strong>2h46</strong>, la sérénité sera maxée et l'amour également.</li>
+        </ul>
+        <div class="timer-bar">
+          <span class="timer-display" id="display-1">02:46:00</span>
+          <div class="timer-buttons">
+            <button class="btn-start" onclick="startTimer(1)">Démarrer</button>
+            <button class="btn-pause" onclick="pauseTimer(1)">Pause</button>
+            <button class="btn-reset" onclick="resetTimer(1)">Reset</button>
+          </div>
+        </div>
+      </article>
+
+      <div class="arrow">↓</div>
+
+      <!-- ÉTAPE 2 -->
+      <article class="step-card">
+        <div class="step-header">
+          <span class="step-title">Étape 2 — Descente de Sérénité</span>
+          <span class="badge badge-amber">Chrono précis : 42 min</span>
+        </div>
+        <ul>
+          <li><strong>Jauges actives :</strong> <code>SÉRÉNITÉ (-)</code> + <code>XP</code> (optionnel)</li>
+          <li><strong>Perte :</strong> ~5 040 pts de sérénité</li>
+          <li><strong>Arrivée :</strong> Sérénité calée entre <code>-40</code> et <code>-100</code></li>
+        </ul>
+        <div class="timer-bar">
+          <span class="timer-display" id="display-2">00:42:00</span>
+          <div class="timer-buttons">
+            <button class="btn-start" onclick="startTimer(2)">Démarrer</button>
+            <button class="btn-pause" onclick="pauseTimer(2)">Pause</button>
+            <button class="btn-reset" onclick="resetTimer(2)">Reset</button>
+          </div>
+        </div>
+      </article>
+
+      <div class="arrow">↓</div>
+
+      <!-- ÉTAPE 3 -->
+      <article class="step-card">
+        <div class="step-header">
+          <span class="step-title">Étape 3 — Endurance + Maturité</span>
+          <span class="badge badge-emerald">Durée : 2h46</span>
+        </div>
+        <ul>
+          <li><strong>Jauges actives :</strong> <code>ENDURANCE</code> + <code>MATURITÉ</code></li>
+          <li>Sérénité entre <code>-40</code> et <code>-100</code> → zone Maturité (<code>-2000/+2000</code>) et zone Endurance (<code>&lt; 0</code>) validées sur tout le cycle.</li>
+          <li>En <strong>2h46</strong> : Endurance à <code>20 000</code> + Maturité à <code>20 000</code>.</li>
+        </ul>
+        <div class="timer-bar">
+          <span class="timer-display" id="display-3">02:46:00</span>
+          <div class="timer-buttons">
+            <button class="btn-start" onclick="startTimer(3)">Démarrer</button>
+            <button class="btn-pause" onclick="pauseTimer(3)">Pause</button>
+            <button class="btn-reset" onclick="resetTimer(3)">Reset</button>
+          </div>
+        </div>
+      </article>
+
+      <div class="arrow">↓</div>
+
+      <!-- ARRIVÉE -->
+      <div class="finish-card">
+        <h3>Arrivée : 10 Muldos Féconds !</h3>
+        <p>Amour = <strong>20 000</strong> • Endurance = <strong>20 000</strong> • Maturité = <strong>20 000</strong></p>
+      </div>
+    </main>
+
+    <section class="tips">
+      <h3>Points de contrôle rapides</h3>
+      <ul>
+        <li><strong>Surveillance à distance :</strong> Active et coupe chaque étape depuis l'onglet <em>Élevage</em> sans retourner sur la map de l'enclos.</li>
+        <li><strong>Étape 2 :</strong> C'est la seule qui demande un minuteur strict de <strong>42 minutes</strong> pour ne pas plonger sous <code>-2 000</code> (ce qui bloquerait la Maturité à l'étape 3).</li>
+        <li><strong>Couper les jauges :</strong> Dès qu'une jauge atteint <code>20 000</code>, éteins-la pour économiser ton carburant.</li>
+      </ul>
+    </section>
+  </div>
+
+  <script>
+    const initialSeconds = {
+      1: 2 * 3600 + 46 * 60,
+      2: 42 * 60,
+      3: 2 * 3600 + 46 * 60
+    };
+
+    const remaining = { ...initialSeconds };
+    const intervals = { 1: null, 2: null, 3: null };
+
+    function formatTime(sec) {
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = sec % 60;
+      return [h, m, s].map(v => String(v).padStart(2, "0")).join(":");
+    }
+
+    function updateDisplay(id) {
+      const el = document.getElementById(`display-${id}`);
+      el.textContent = formatTime(remaining[id]);
+      el.style.color = remaining[id] === 0 ? "#34d399" : "#f1f5f9";
+    }
+
+    function playBeep() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        osc.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.4);
+      } catch (e) {}
+    }
+
+    function startTimer(id) {
+      if (intervals[id] || remaining[id] <= 0) return;
+      intervals[id] = setInterval(() => {
+        remaining[id]--;
+        updateDisplay(id);
+        if (remaining[id] <= 0) {
+          clearInterval(intervals[id]);
+          intervals[id] = null;
+          playBeep();
+        }
+      }, 1000);
+    }
+
+    function pauseTimer(id) {
+      clearInterval(intervals[id]);
+      intervals[id] = null;
+    }
+
+    function resetTimer(id) {
+      pauseTimer(id);
+      remaining[id] = initialSeconds[id];
+      updateDisplay(id);
+    }
+  </script>
+</body>
+</html>
